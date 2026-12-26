@@ -763,7 +763,7 @@ var JUGADORES = {
     nombre: 'Christian', equipo: 'Rivas FC · Juvenil A Nacional', escudo: 'escudos/rivas.png',
     semana: 1,
     nota: 'Bienvenido, Christian. Arrancamos estas fiestas pensando en tu objetivo: llegar entero al final de los partidos. El domingo solo sales a correr dos series de 7 minutos, el miércoles 30 haces un circuito de fuerza-resistencia en casa y el sábado 2 una sesión de potenciación. El 11 de enero repetimos el CMJ y hacemos el resto de test.',
-    wellness: ['','','','','','',''], racha: 0,
+    wellness: ['','','','','','',''], racha: 0, wellnessResp: 9, // respondidos en el Juvenil A (Excel, hasta el 30/11)
     wellnessCuando: 'Lunes 28 y martes 29 de diciembre, a las 21:00',
     sesiones: [
       {dia:'Domingo', fecha:'27 dic', f:'2026-12-27', md:'Carrera', objetivo:'Carrera por series: base aeróbica', dur:'20 min', ej:[
@@ -792,7 +792,7 @@ var JUGADORES = {
     nombre: 'Daniel', equipo: 'Rivas FC · Juvenil A Nacional', escudo: 'escudos/rivas.png',
     semana: 1,
     nota: 'Bienvenido, Daniel. Empezamos por tu prioridad, la velocidad: el lunes 4 de enero pliometría lateral, el miércoles 6 por la tarde sprints de 12 segundos y el viernes 8 una sesión de potenciación. Antes, rellena el wellness el lunes 28 y el martes 29 de diciembre a las 21:00. El 11 de enero repetimos el CMJ y hacemos el resto de test.',
-    wellness: ['','','','','','',''], racha: 0,
+    wellness: ['','','','','','',''], racha: 0, wellnessResp: 7, // respondidos en el Juvenil A (Excel, hasta el 30/11)
     wellnessCuando: 'Lunes 28 y martes 29 de diciembre, a las 21:00',
     sesiones: [
       {dia:'Lunes', fecha:'4 ene', f:'2027-01-04', md:'Pliometría lateral', objetivo:'Pliometría lateral y a una pierna: cae estable, aguanta la caída un segundo y vuelve a saltar', dur:'30 min', ej:[
@@ -978,7 +978,7 @@ function renderApp(){
    '<div class="sh"><h1 class="d">Inicio</h1><p>Semana '+P.semana+' · hoy es '+hoyN.toLowerCase()+'</p></div>'+
    '<div class="grid2"><div class="stack">'+
      '<div class="hello">'+(typeof P.escudo=='string'?'<img class="crest" src="'+esc(P.escudo)+'" alt="Escudo del '+esc(P.equipo.split(' · ')[0])+'">':(P.escudo?'<svg class="crest" aria-label="Escudo del equipo" role="img"><use href="#crest"/></svg>':''))+'<div class="stripes" aria-hidden="true"></div><p class="nm'+(P.nombre.length>7?' long':'')+'">'+esc(P.nombre)+'</p><p class="tm">'+esc(P.equipo)+'</p></div>'+
-     '<div class="kpis"><div><small>Sesiones esta semana</small><b>'+P.sesiones.length+'</b></div><div><small>Días de wellness seguidos</small><b>'+(P.racha||0)+'</b></div>'+(cmj?'<div><small>CMJ desde '+cmj.p[0][0].toLowerCase()+'</small><b><em>'+gain(cmj)+'</em></b></div>':'<div><small>Primer test</small><b>'+(p0&&p0.d?p0.d+' '+p0.m:'Por definir')+'</b></div>')+'</div>'+
+     '<div class="kpis"><div><small>Sesiones esta semana</small><b>'+P.sesiones.length+'</b></div>'+(P.wellnessResp!=null?'<div><small>Wellness respondidos</small><b>'+P.wellnessResp+'</b></div>':'<div><small>Días de wellness seguidos</small><b>'+(P.racha||0)+'</b></div>')+(cmj?'<div><small>CMJ desde '+cmj.p[0][0].toLowerCase()+'</small><b><em>'+gain(cmj)+'</em></b></div>':'<div><small>Primer test</small><b>'+(p0&&p0.d?p0.d+' '+p0.m:'Por definir')+'</b></div>')+'</div>'+
      '<div class="box"><h2>Próximos test</h2><ul class="nexts">'+P.proximos.slice(0,2).map(function(x){return '<li><b>'+esc(x.test)+'</b><span>'+(x.d?x.d+' '+x.m:'Por definir')+'</span></li>'}).join('')+'</ul></div>'+(P.partidos?'<div class="box"><h2>Próximos partidos</h2><ul class="nexts">'+P.partidos.filter(function(x){return x.f>=hoyISO()}).slice(0,4).map(function(x){var d=x.f.split('-');return '<li><b>J'+x.j+' · '+(x.casa?'':'en casa de ')+esc(x.rival)+(x.casa?' (en casa)':'')+'</b><span>'+(+d[2])+' '+MESC[+d[1]-1]+'</span></li>'}).join('')+'</ul><p class="mfuentes">Fecha de cada jornada según el calendario de la RFEF. El día y la hora exactos pueden cambiar.</p></div>':'')+
    '</div><div class="stack">'+
      '<div class="box note"><h2>Nota de Marcos · semana '+P.semana+'</h2><blockquote>'+esc(P.nota)+'</blockquote><p class="sig"><svg viewBox="0 0 240.4 100" aria-hidden="true" style="color:#FF6B1A"><use href="#mr"/></svg>Respóndeme por WhatsApp si tienes dudas</p></div>'+
