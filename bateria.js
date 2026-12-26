@@ -167,7 +167,7 @@ window.BATERIA=[
 ["Piernas alternas sentado con disco arriba", "https://vm.tiktok.com/ZNRwHN9hm/", "min 0:03"],
 ["Flexiones + remo", "https://www.youtube.com/watch?v=FJ23516UVfQ", ""],
 ["Flexiones spiderman", "https://www.youtube.com/watch?v=O4ykWemt47k", ""],
-["Flexiones pliométricas", "https://www.youtube.com/watch?v=pFqDpa5KhPo", ""],
+["Flexiones pliométricas", "https://www.youtube.com/shorts/nGQ8BHxnpCs", ""],
 ["Flexión pliométrica con disco", "https://www.instagram.com/reel/Df5GBCPxMIB/", "min 0:05"],
 ["Flexiones levantando mano y pie contrario", "https://www.youtube.com/watch?v=QlZmVwvPW6s", ""],
 ["Flexión con brazo deslizante", "https://www.instagram.com/reel/Df5GBCPxMIB/", "min 0:03"],
