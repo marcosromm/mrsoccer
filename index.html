@@ -320,6 +320,7 @@ table.ex tr.done .exn{color:var(--muted)}
 .vid{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;background:var(--panel3);border-radius:4px;white-space:nowrap}
 .vid:hover{background:#34343C}
 .vid svg{width:12px;height:12px;fill:var(--orange)}
+.vmin{display:block;margin-top:4px;font-size:13px;color:var(--muted);text-align:center;max-width:96px}
 .week7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:4px 0 4px}
 .week7 div{background:var(--panel2);border-radius:4px;padding:10px 0;text-align:center;font-weight:600;font-size:15px;color:var(--muted)}
 .week7 div small{display:block;font-weight:400;font-size:13px}
@@ -491,6 +492,7 @@ table.ex tr.done .exn{color:var(--muted)}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<script src="bateria.js"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="mr" viewBox="0 0 240.4 100"><path fill="currentColor" d="M79.11,0 L43.75,68 L59.53,68 L94.89,0 L79.11,0ZM53.11,0 L1.11,100 L16.89,100 L68.89,0 L53.11,0ZM106,0 L106,100 L120,100 L120,0 L106,0ZM172.05,14.57 L172.9,14.88 L173.72,15.26 L174.51,15.7 L175.26,16.2 L175.97,16.76 L176.63,17.37 L177.24,18.03 L177.8,18.74 L178.3,19.49 L178.74,20.28 L179.12,21.1 L179.43,21.95 L179.68,22.82 L179.85,23.7 L179.96,24.6 L179.99,25.5 L179.96,26.4 L179.85,27.3 L179.68,28.18 L179.43,29.05 L179.12,29.9 L178.74,30.72 L178.3,31.51 L177.8,32.26 L177.24,32.97 L176.63,33.63 L175.97,34.24 L175.26,34.8 L174.51,35.3 L173.72,35.74 L172.9,36.12 L172.05,36.43 L171.18,36.68 L170.3,36.85 L169.4,36.96 L168.36,37 L135,37 L135,51 L168.64,51 L176.93,51 L177.59,51.01 L178.18,51.05 L178.76,51.11 L179.35,51.19 L179.93,51.29 L180.5,51.42 L181.07,51.56 L181.63,51.74 L182.19,51.93 L182.74,52.14 L183.28,52.38 L183.81,52.64 L184.33,52.91 L184.84,53.21 L185.33,53.53 L185.82,53.87 L186.29,54.22 L186.74,54.59 L187.18,54.99 L187.61,55.39 L188.01,55.82 L188.41,56.26 L188.78,56.71 L189.13,57.18 L189.47,57.67 L189.79,58.16 L190.09,58.67 L190.36,59.19 L190.62,59.72 L190.86,60.26 L191.07,60.81 L191.26,61.37 L191.44,61.93 L191.58,62.5 L191.71,63.07 L191.81,63.65 L191.89,64.24 L191.95,64.82 L191.99,65.41 L192,66.07 L192,100 L206,100 L206,65.93 L205.98,64.86 L205.91,63.72 L205.8,62.59 L205.64,61.46 L205.44,60.34 L205.2,59.23 L204.91,58.13 L204.58,57.04 L204.21,55.96 L203.79,54.9 L203.34,53.86 L202.84,52.83 L202.3,51.83 L201.73,50.85 L201.11,49.89 L200.46,48.95 L199.78,48.05 L199.05,47.17 L198.3,46.31 L197.51,45.49 L196.69,44.7 L195.83,43.95 L194.95,43.22 L194.05,42.54 L193.11,41.89 L192.15,41.27 L191.17,40.7 L190.17,40.16 L189.55,39.86 L190.25,38.83 L191.23,37.08 L192.06,35.26 L192.76,33.38 L193.3,31.45 L193.69,29.49 L193.93,27.5 L194.01,25.5 L193.93,23.5 L193.69,21.51 L193.3,19.55 L192.76,17.62 L192.06,15.74 L191.23,13.92 L190.25,12.17 L189.13,10.51 L187.89,8.94 L186.54,7.46 L185.06,6.11 L183.49,4.87 L181.83,3.75 L180.08,2.77 L178.26,1.94 L176.38,1.24 L174.45,0.7 L172.49,0.31 L170.5,0.07 L168.64,0 L135,0 L135,14 L168.36,14 L169.4,14.04 L170.3,14.15 L171.18,14.32 L172.05,14.57Z"/><circle cx="229.2" cy="88.8" r="11.2" fill="var(--dot,#9B30D9)"/></symbol>
@@ -684,33 +686,40 @@ var AJUSTES = {
 /* =======================================================================
    JUGADORES · un bloque por jugador. El código es la "llave" de su panel.
    Para renovar la semana: cambia "semana", "nota" y "sesiones".
+   Cada ejercicio: [nombre, series, intensidad, nombre en la batería]. null = sin vídeo (carrera, series).
+   Si el nombre ya es el de la batería, el cuarto dato sobra.
    ======================================================================= */
 var JUGADORES = {
   'PEDRO-26': {
     nombre: 'Pedro', equipo: 'Rivas FC · Juvenil', escudo: true,
     semana: 3, hoy: 2, // 0 = lunes … 6 = domingo
-    nota: 'Buena semana de partido. El miércoles subimos a cuatro series de sentadilla. Si el martes el wellness te sale bajo, escríbeme y lo ajustamos antes.',
+    nota: 'Buena semana de partido. Hoy toca series en R3: cinco bloques de 4 minutos cerca de tu umbral, con 3 minutos de trote suave entre medias. Si llevas pulsómetro, entre el 86 y el 99 % de tu FC de reserva. Mira el vídeo de cada ejercicio antes de empezar.',
     wellness: ['ok','','ok','','','',''], // ok = rellenado
     racha: 4,
     sesiones: [
-      {dia:'Lunes', md:'MD+1', objetivo:'Recuperación activa y fuerza de tren superior', dur:'50 min', ej:[
-        ['Bicicleta suave','1 × 8 min','RPE 3','bicicleta estática calentamiento'],
-        ['Press banca con mancuernas','4 × 8','RPE 7','press banca con mancuernas técnica'],
-        ['Remo con mancuerna a una mano','4 × 8 por lado','RPE 7','remo con mancuerna una mano técnica'],
-        ['Face pull con goma','3 × 15','Ligera','face pull con goma técnica'],
-        ['Plancha lateral','3 × 30 s por lado','Moderada','plancha lateral técnica']]},
-      {dia:'Miércoles', md:'MD-4', objetivo:'Fuerza máxima de tren inferior', dur:'60 min', ej:[
-        ['Movilidad de tobillo y cadera','2 × 10','Ligera','movilidad tobillo cadera futbolistas'],
-        ['Sentadilla goblet con kettlebell','4 × 6','RPE 8','sentadilla goblet kettlebell técnica'],
-        ['Peso muerto rumano','4 × 6','RPE 8','peso muerto rumano técnica'],
-        ['Zancada búlgara','3 × 8 por pierna','RPE 7','sentadilla búlgara técnica'],
-        ['Nordic asistido con goma','3 × 5','RPE 8','nordic curl asistido goma']]},
-      {dia:'Viernes', md:'MD-2', objetivo:'Activación neuromuscular y velocidad', dur:'40 min', ej:[
-        ['Skipping y vallas bajas','3 × 20 m','RPE 5','vallas bajas coordinación fútbol'],
-        ['Salto con contramovimiento','4 × 4','Máxima intención','salto vertical contramovimiento técnica'],
-        ['Sprint 20 m','5 × 20 m','95 %','sprint 20 metros técnica fútbol'],
-        ['Pliometría con vallas','3 × 5','RPE 6','saltos con vallas pliometría'],
-        ['Core antirrotación con goma','3 × 10 por lado','Ligera','press pallof con goma']]}
+      {dia:'Lunes', md:'MD+1', objetivo:'Recuperación activa, tren superior y core', dur:'50 min', ej:[
+        ['90/90 de cadera','2 × 6 por lado','Ligera','90/90 de cadera'],
+        ['Rotaciones torácicas','2 × 8 por lado','Ligera','Rotaciones torácicas'],
+        ['Flexiones spiderman','3 × 6 por lado','RPE 6','Flexiones spiderman'],
+        ['Press militar landmine','3 × 8 por brazo','RPE 7','Press militar landmine'],
+        ['Cuadrupedia con remo sobre cajón','3 × 8 por lado','RPE 7','Cuadrupedia con remo sobre cajón'],
+        ['Plancha Copenhague isométrica','3 × 20 s por lado','Moderada','Plancha Copenhague isométrica'],
+        ['Halo de rodillas con cambio de pierna','3 × 6 por lado','Ligera','Halo de rodillas con cambio de pierna']]},
+      {dia:'Miércoles', md:'MD-4', objetivo:'Series en R3 (método de Pallarés): potencia aeróbica', dur:'55 min', ej:[
+        ['Lanzamientos de pierna frontales','2 × 10 por pierna','Ligera','Lanzamientos de pierna frontales'],
+        ['Rocking de aductores','2 × 8','Ligera','Rocking de aductores'],
+        ['Carrera continua de calentamiento','1 × 10 min','R0 · muy cómodo',null],
+        ['Series en R3','5 × 4 min · 3 min de trote en R0 entre series','R3 · 86–99 % FCR',null],
+        ['Vuelta a la calma','1 × 6 min','R0',null],
+        ['Press Pallof en zancada con goma','2 × 10 por lado','Ligera','Press Pallof en zancada con goma']]},
+      {dia:'Viernes', md:'MD-2', objetivo:'Activación neuromuscular, reactividad y velocidad', dur:'40 min', ej:[
+        ['Dorsiflexión de tobillo','2 × 10 por pierna','Ligera','Dorsiflexión de tobillo'],
+        ['Pogo a una pierna en pared','3 × 10 por pierna','Rápido','Pogo a una pierna en pared'],
+        ['Saltos laterales con valla y goma','3 × 6','RPE 6','Saltos laterales con valla y goma'],
+        ['HK broad jump (desde rodilla)','4 × 3','Máxima intención','HK broad jump (desde rodilla)'],
+        ['Caída del cajón con giro + salto horizontal','3 × 4','Máxima intención','Caída del cajón con giro + salto horizontal'],
+        ['Salida y sprint','5 × 15 m','95 %','Salida y sprint'],
+        ['Lanzamiento rotacional de balón a la pared','3 × 6 por lado','Explosivo','Lanzamiento rotacional de balón a la pared']]}
     ],
     test: [
       {n:'CMJ', u:'cm', dec:1, p:[['Sep',31.5],['Oct',33.2],['Nov',35.1],['Dic',36.9]]},
@@ -879,12 +888,16 @@ function renderApp(){
     '</div><div class="box" style="margin-top:16px"><h2>Día de partido</h2><ul class="tl"><li><b>3–4 h antes</b>Comida principal, conocida y fácil de digerir</li><li><b>1 h antes</b>Algo ligero si tienes hambre: plátano o un poco de pan</li><li><b>Al descanso</b>Agua; si hace calor, bebida con sales</li><li><b>Al acabar</b>Hidratos y proteína en la hora y media siguiente</li></ul></div>';
   $$('.logout').forEach(function(b){b.onclick=logout});
 }
+// vídeo de cada ejercicio: el de la batería (bateria.js); si no está, búsqueda en YouTube
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
+var VIDEOS={};(window.BATERIA||[]).forEach(function(b){VIDEOS[norm(b[0])]={u:b[1],m:b[2]}});
+function video(e){if(e[3]===null)return null;return VIDEOS[norm(e[3])]||VIDEOS[norm(e[0])]||{u:'https://www.youtube.com/results?search_query='+encodeURIComponent(e[3]||e[0]),m:''}}
 function showSes(i){var s=P.sesiones[i];if(!s)return;var done=store.get(doneKey())||{};
   $$('[data-s=entrenos] .days button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false')});
   var n=s.ej.length,c=s.ej.filter(function(e,j){return done[i+'-'+j]}).length;
   $('#ses').innerHTML='<div class="ses-head"><p class="d">'+s.dia+' <span>'+s.md+'</span></p><p>'+s.dur+'</p></div><p class="ses-obj">'+esc(s.objetivo)+'</p><div class="prog"><i style="width:'+(c/n*100)+'%"></i></div><p class="prog-l" id="pl">'+c+' de '+n+' ejercicios hechos</p>'+
    '<table class="ex"><thead><tr><th scope="col"><span class="vh">Hecho</span></th><th scope="col">Ejercicio</th><th scope="col">Series × reps</th><th scope="col">Intensidad</th><th scope="col"><span class="vh">Vídeo</span></th></tr></thead><tbody>'+
-   s.ej.map(function(e,j){var k=i+'-'+j,on=!!done[k];return '<tr class="'+(on?'done':'')+'"><td><input class="chk" type="checkbox" data-k="'+k+'" '+(on?'checked':'')+' aria-label="Hecho: '+esc(e[0])+'"></td><td class="exn">'+esc(e[0])+'<span class="exm">'+esc(e[1])+' · '+esc(e[2])+'</span></td><td class="n">'+esc(e[1])+'</td><td>'+esc(e[2])+'</td><td><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e[3])+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Vídeo<span class="vh"> de '+esc(e[0])+'</span></a></td></tr>'}).join('')+'</tbody></table>';
+   s.ej.map(function(e,j){var k=i+'-'+j,on=!!done[k],v=video(e);return '<tr class="'+(on?'done':'')+'"><td><input class="chk" type="checkbox" data-k="'+k+'" '+(on?'checked':'')+' aria-label="Hecho: '+esc(e[0])+'"></td><td class="exn">'+esc(e[0])+'<span class="exm">'+esc(e[1])+' · '+esc(e[2])+'</span></td><td class="n">'+esc(e[1])+'</td><td>'+esc(e[2])+'</td><td>'+(v?'<a class="vid" target="_blank" rel="noopener" href="'+esc(v.u)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Vídeo<span class="vh"> de '+esc(e[0])+'</span></a>'+(v.m?'<small class="vmin">'+esc(v.m)+'</small>':''):'<span class="vmin">Sin vídeo</span>')+'</td></tr>'}).join('')+'</tbody></table>';
   $$('#ses .chk').forEach(function(x){x.addEventListener('change',function(){var d=store.get(doneKey())||{};d[x.dataset.k]=x.checked;store.set(doneKey(),d);x.closest('tr').classList.toggle('done',x.checked);
     var c2=$$('#ses .chk').filter(function(y){return y.checked}).length;$('#ses .prog i').style.width=(c2/n*100)+'%';$('#pl').textContent=c2+' de '+n+' ejercicios hechos'})});
 }
