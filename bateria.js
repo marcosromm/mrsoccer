@@ -174,6 +174,8 @@ window.BATERIA=[
 ["Flexiones", "https://vm.tiktok.com/ZNRwuuoS7/", "min 0:07"],
 ["Press militar landmine", "https://www.youtube.com/watch?v=ERzVTKOw0cw", ""],
 ["Press militar de rodillas con mancuernas", "https://vm.tiktok.com/ZNRwuuoS7/", "min 0:10"],
+["Press militar sentado con mancuernas", "https://www.youtube.com/shorts/R0f2Of6Sl2A", ""],
+["Curl de bíceps alternando en isometría", "https://www.youtube.com/watch?v=NorloBwfDjc", ""],
 ["Press a una mano de rodillas con goma", "https://www.instagram.com/reel/Df5GBCPxMIB/", ""],
 ["Press banca en fitball", "https://www.youtube.com/watch?v=23sxIny0z4s", ""],
 ["Curl con un brazo y apertura lateral isométrica con el otro", "https://www.youtube.com/watch?v=Ntz_O8Swz2A", ""],
