@@ -273,6 +273,13 @@ a.folder:hover,a.folder:focus-visible{transform:translateY(-12px)}
 .hello .nm{font:400 clamp(64px,8vw,120px)/.85 var(--display);text-transform:uppercase}
 .hello .tm{font-weight:600;font-size:16px}
 .hello svg.crest{position:absolute;right:24px;top:24px;width:58px;height:70px}
+.hello img.crest{position:absolute;right:28px;top:24px;left:auto;z-index:2;width:auto;height:88px;max-width:96px;object-fit:contain}
+.hello .nm,.hello .tm{position:relative;z-index:1}
+.hello .nm.long{font-size:clamp(52px,6.4vw,96px)}
+.empty-p{font-size:16px;max-width:52ch;color:var(--ink)}
+.wl-when{margin:-4px 0 16px;font-size:16px}
+.wl-when b{color:var(--orange)}
+.mfuentes{margin-top:14px;font-size:13px;color:var(--muted);max-width:80ch}
 .hello .stripes{position:absolute;right:-20px;bottom:-10px;width:46%;height:70%;background:repeating-linear-gradient(117.5deg,#FF8236 0 10px,transparent 10px 34px)} /* taste-skill-ignore: franjas planas con la inclinación del logo, sin transición de color */
 .note{background:var(--panel)}
 .note blockquote{font-size:18px;line-height:1.5;font-weight:500}
@@ -689,6 +696,17 @@ var AJUSTES = {
    Cada ejercicio: [nombre, series, intensidad, nombre en la batería]. null = sin vídeo (carrera, series).
    Si el nombre ya es el de la batería, el cuarto dato sobra.
    ======================================================================= */
+/* Contenido extra compartido · diciembre: nutrición */
+var NUTRI = {
+  nombre:'Diciembre', tema:'La gasolina del minuto 70',
+  intro:'¿Te cuesta más llegar a partir del minuto 60 o 70? Una parte importante es el glucógeno: los hidratos que guarda tu músculo y que gastas en cada sprint. Este mes, cómo llegar al partido con el depósito lleno.',
+  dato:{num:'47', suf:' %', txt:'de las fibras musculares acabaron vacías o casi vacías de glucógeno al final del partido, en un estudio con futbolistas.',
+    puntos:['Con el depósito bajo, los sprints de la segunda parte salen más lentos.','Los hidratos (arroz, pasta, patata, pan, fruta) son los que lo vuelven a llenar.','Llenarlo bien lleva más de un día: empieza el día antes del partido.']},
+  plato:{titulo:'Antes, durante y después', num:'6–8', suf:' g', txt:'de hidratos por kilo de peso al día, el día antes del partido, el del partido y el de después.',
+    items:['Si pesas 70 kg, son entre 420 y 560 g de hidratos al día.','La proteína, repartida en 4 o 5 comidas, de 10 a 40 g en cada una.','El día de partido, menos grasa y menos fibra: arroz blanco, pasta, boniato.']},
+  partido:[['3–4 h antes','Comida rica en hidratos, conocida y baja en grasa y fibra'],['1–2 h antes','30–60 g de hidratos: por ejemplo, un plátano y pan con miel'],['Durante','Agua; si hace calor, bebida isotónica'],['Al acabar','Hidratos y 20–40 g de proteína en las 2–4 horas siguientes']],
+  fuentes:'Krustrup y cols. (2006), Medicine & Science in Sports & Exercise · UEFA Expert Group Statement on Nutrition in Elite Football (2021), British Journal of Sports Medicine · Consenso de la Federación Portuguesa de Fútbol (2021), BMJ Open Sport & Exercise Medicine.'
+};
 var JUGADORES = {
   'PEDRO-26': {
     nombre: 'Pedro', equipo: 'Rivas FC · Juvenil', escudo: true,
@@ -738,6 +756,58 @@ var JUGADORES = {
       sueno:['Acuéstate y levántate a horas parecidas, también en vacaciones.','Móvil fuera de la cama la última media hora.','Si un día duermes poco, dímelo en el wellness: bajamos la carga.'],
       comida:['Comida principal 3 o 4 horas antes de entrenar o jugar, con hidratos (pasta, arroz, pan).','Después de entrenar, hidratos y proteína en la hora y media siguiente.','Bebe agua durante todo el día, no solo en el entreno.']
     }
+  }
+  ,
+  /* ---------- CLIENTES ---------- */
+  'CHRIS-23': {
+    nombre: 'Christian', equipo: 'Rivas FC · Juvenil A Nacional', escudo: 'escudos/rivas.png',
+    semana: 1,
+    nota: 'Bienvenido, Christian. Arrancamos estas fiestas pensando en tu objetivo: llegar entero al final de los partidos. El domingo solo sales a correr dos series de 7 minutos y el miércoles 30 haces un circuito de fuerza-resistencia en casa. El 11 de enero hacemos el test inicial.',
+    wellness: ['','','','','','',''], racha: 0,
+    wellnessCuando: 'Lunes 28 y martes 29 de diciembre, a las 21:00',
+    sesiones: [
+      {dia:'Domingo', fecha:'27 dic', f:'2026-12-27', md:'Carrera', objetivo:'Carrera por series: base aeróbica', dur:'20 min', ej:[
+        ['Series de carrera','2 × 7 min · 3 min andando entre series','65 % de tu velocidad máxima',null]]},
+      {dia:'Miércoles', fecha:'30 dic', f:'2026-12-30', md:'Fuerza-resistencia', objetivo:'Circuito de fuerza-resistencia en casa: 3 vueltas a los 6 ejercicios seguidos, 15 s entre ejercicios y 2 min entre vueltas', dur:'35 min', ej:[
+        ['Sentadilla con salto','3 vueltas × 12','Ritmo constante','Sentadilla con salto'],
+        ['Flexiones pliométricas','3 vueltas × 8','Explosivo','Flexiones pliométricas'],
+        ['Sentadilla búlgara (pie atrás en el sofá)','3 vueltas × 10 por pierna','RPE 7','Sentadilla búlgara'],
+        ['Puente a una pierna en talón isométrico','3 vueltas × 20 s por pierna','Aguanta arriba','Puente a una pierna en talón isométrico'],
+        ['Saltos laterales (patinador)','3 vueltas × 20 (10 por lado)','Ritmo constante','Saltos laterales (patinador)'],
+        ['Plancha Copenhague dinámica (pie en el sofá)','3 vueltas × 8 por lado','RPE 7','Plancha Copenhague dinámica']]}
+    ],
+    test: [],
+    proximos: [ {d:'11', m:'ene', test:'Test inicial: CMJ, WBLT, sprint 20 m y resistencia', nota:'Primera medición', tipo:'ini'} ],
+    mes: NUTRI
+  },
+  'FREI-11': {
+    nombre: 'Daniel', equipo: 'Rivas FC · Juvenil A Nacional', escudo: 'escudos/rivas.png',
+    semana: 1,
+    nota: 'Bienvenido, Daniel. Estoy preparando tu plan a partir de la entrevista, con la velocidad como prioridad. Mientras tanto, rellena el wellness el lunes 28 y el martes 29 a las 21:00. El 11 de enero hacemos el test inicial.',
+    wellness: ['','','','','','',''], racha: 0,
+    wellnessCuando: 'Lunes 28 y martes 29 de diciembre, a las 21:00',
+    sesiones: [],
+    test: [],
+    proximos: [ {d:'11', m:'ene', test:'Test inicial: CMJ, WBLT, sprint 20 m y resistencia', nota:'Primera medición', tipo:'ini'} ],
+    mes: NUTRI
+  },
+  'MERI-88': {
+    nombre: 'Alejandro', equipo: 'CD Toledo · División de Honor', escudo: 'escudos/toledo.png',
+    semana: 1,
+    nota: 'Bienvenido, Alejandro. Esta semana tienes una sesión de tren superior y core con tus mancuernas de 10 kg: hazla el día que mejor te venga, mejor que no sea el día antes del partido. Baja cada repetición despacio, en unos tres segundos: con poco peso, así es como más trabaja el músculo.',
+    wellness: ['','','','','','',''], racha: 0,
+    sesiones: [
+      {dia:'Día libre', md:'Tú eliges el día', objetivo:'Tren superior y core con mancuernas de 10 kg: dos tracciones, dos empujes y core', dur:'50 min', ej:[
+        ['Rotaciones torácicas','2 × 8 por lado','Ligera','Rotaciones torácicas'],
+        ['Flexiones + remo','4 × 6 por lado','10 kg · RPE 8','Flexiones + remo'],
+        ['Press militar de rodillas con mancuernas','4 × 8','10 kg · RPE 8','Press militar de rodillas con mancuernas'],
+        ['Peso muerto a una pierna + remo','3 × 8 por lado','10 kg · RPE 7','Peso muerto a una pierna + remo'],
+        ['Flexión con brazo deslizante','3 × 6 por lado','RPE 8','Flexión con brazo deslizante'],
+        ['Halo de rodillas con cambio de pierna','3 × 6 por lado','10 kg · controlado','Halo de rodillas con cambio de pierna']]}
+    ],
+    test: [],
+    proximos: [ {d:'', m:'', test:'Test inicial', nota:'Fecha por definir', tipo:'ini'} ],
+    mes: NUTRI
   }
 };
 
@@ -846,42 +916,56 @@ var P=null, CODE=null;
 function login(code){code=(code||'').trim().toUpperCase().replace(/\s+/g,'');if(JUGADORES[code]){CODE=code;P=JUGADORES[code];store.set('mr-code',code);renderApp();return true}return false}
 function logout(){store.del('mr-code');P=null;CODE=null;nav('#acceso')}
 function doneKey(){return 'mr-done-'+CODE+'-s'+P.semana}
+var DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+var MESES={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'junio',jul:'julio',ago:'agosto',sep:'septiembre',oct:'octubre',nov:'noviembre',dic:'diciembre'};
+function hoyIdx(){return P.hoy!=null?P.hoy:(new Date().getDay()+6)%7}
+function hoyISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function sesLabel(s){return s.dia+(s.fecha?' '+s.fecha:'')}
+function esHoy(s){return s.f?s.f==hoyISO():s.dia==DIAS[hoyIdx()]}
+function nextIdx(){var S=P.sesiones,h=hoyIdx(),t=hoyISO(),k;if(!S.length)return -1;
+  if(S[0].f){for(k=0;k<S.length;k++)if(S[k].f>=t)return k;return S.length-1}
+  for(k=0;k<S.length;k++)if(DIAS.indexOf(S[k].dia)>=h)return k;return 0}
 function renderApp(){
   $('#who-n').textContent=P.nombre;$('#who-t').textContent=P.equipo;
   var mh='<div class="mob-hd"><svg viewBox="0 0 240.4 100" aria-label="MR Soccer Strength" role="img"><use href="#mr"/></svg><button type="button" class="logout">Salir</button></div>';
-  var days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],hoyN=days[P.hoy];
-  var hoyS=P.sesiones.filter(function(s){return s.dia==hoyN})[0],next=hoyS||P.sesiones.filter(function(s){return days.indexOf(s.dia)>P.hoy})[0]||P.sesiones[0];
-  var cmj=P.test[0];
+  var days=DIAS,hoy=hoyIdx(),hoyN=days[hoy];
+  var ni=nextIdx(),next=P.sesiones[ni],hoyS=next&&esHoy(next);
+  var cmj=P.test[0],p0=P.proximos[0];
   // INICIO
   $('[data-s=inicio]').innerHTML=mh+
    '<div class="sh"><h1 class="d">Inicio</h1><p>Semana '+P.semana+' · hoy es '+hoyN.toLowerCase()+'</p></div>'+
    '<div class="grid2"><div class="stack">'+
-     '<div class="hello">'+(P.escudo?'<svg class="crest" aria-label="Escudo del equipo" role="img"><use href="#crest"/></svg>':'')+'<div class="stripes" aria-hidden="true"></div><p class="nm">'+esc(P.nombre)+'</p><p class="tm">'+esc(P.equipo)+'</p></div>'+
-     '<div class="kpis"><div><small>Sesiones esta semana</small><b>'+P.sesiones.length+'</b></div><div><small>Días de wellness seguidos</small><b>'+P.racha+'</b></div><div><small>CMJ desde '+cmj.p[0][0].toLowerCase()+'</small><b><em>'+gain(cmj)+'</em></b></div></div>'+
-     '<div class="box"><h2>Próximos test</h2><ul class="nexts">'+P.proximos.slice(0,2).map(function(x){return '<li><b>'+esc(x.test)+'</b><span>'+x.d+' '+x.m+'</span></li>'}).join('')+'</ul></div>'+
+     '<div class="hello">'+(typeof P.escudo=='string'?'<img class="crest" src="'+esc(P.escudo)+'" alt="Escudo del '+esc(P.equipo.split(' · ')[0])+'">':(P.escudo?'<svg class="crest" aria-label="Escudo del equipo" role="img"><use href="#crest"/></svg>':''))+'<div class="stripes" aria-hidden="true"></div><p class="nm'+(P.nombre.length>7?' long':'')+'">'+esc(P.nombre)+'</p><p class="tm">'+esc(P.equipo)+'</p></div>'+
+     '<div class="kpis"><div><small>Sesiones esta semana</small><b>'+P.sesiones.length+'</b></div><div><small>Días de wellness seguidos</small><b>'+(P.racha||0)+'</b></div>'+(cmj?'<div><small>CMJ desde '+cmj.p[0][0].toLowerCase()+'</small><b><em>'+gain(cmj)+'</em></b></div>':'<div><small>Primer test</small><b>'+(p0&&p0.d?p0.d+' '+p0.m:'Por definir')+'</b></div>')+'</div>'+
+     '<div class="box"><h2>Próximos test</h2><ul class="nexts">'+P.proximos.slice(0,2).map(function(x){return '<li><b>'+esc(x.test)+'</b><span>'+(x.d?x.d+' '+x.m:'Por definir')+'</span></li>'}).join('')+'</ul></div>'+
    '</div><div class="stack">'+
      '<div class="box note"><h2>Nota de Marcos · semana '+P.semana+'</h2><blockquote>'+esc(P.nota)+'</blockquote><p class="sig"><svg viewBox="0 0 240.4 100" aria-hidden="true" style="color:#FF6B1A"><use href="#mr"/></svg>Respóndeme por WhatsApp si tienes dudas</p></div>'+
-     '<div class="box"><h2>'+(hoyS?'Hoy toca':'Próxima sesión')+'</h2><div class="today"><div><p class="d">'+next.dia+' · '+next.md+'</p><p>'+esc(next.objetivo)+' · '+next.dur+'</p></div><a class="mini-btn o" href="#panel-entrenos-'+P.sesiones.indexOf(next)+'">Ver sesión →</a></div></div>'+
+     (next?'<div class="box"><h2>'+(hoyS?'Hoy toca':'Próxima sesión')+'</h2><div class="today"><div><p class="d">'+esc(sesLabel(next))+(next.md?' · '+esc(next.md):'')+'</p><p>'+esc(next.objetivo)+' · '+next.dur+'</p></div><a class="mini-btn o" href="#panel-entrenos-'+ni+'">Ver sesión →</a></div></div>':'<div class="box"><h2>Tu plan</h2><p class="empty-p">Estoy preparando tu plan a partir de tu entrevista. Te aviso por WhatsApp en cuanto esté aquí.</p></div>')+
    '</div></div>';
   // ENTRENOS
-  $('[data-s=entrenos]').innerHTML=mh+'<div class="sh"><h1 class="d">Entrenos</h1><p>Semana '+P.semana+' · '+P.sesiones.length+' sesiones</p></div><div class="days" role="group" aria-label="Elige día">'+
-    P.sesiones.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false"><b>'+s.dia+'</b>'+s.md+'</button>'}).join('')+'</div><div class="box" id="ses"></div>';
+  $('[data-s=entrenos]').innerHTML=mh+'<div class="sh"><h1 class="d">Entrenos</h1><p>Semana '+P.semana+' · '+(P.sesiones.length==1?'1 sesión':P.sesiones.length+' sesiones')+'</p></div>'+(P.sesiones.length?'<div class="days" role="group" aria-label="Elige día">'+
+    P.sesiones.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false"><b>'+esc(sesLabel(s))+'</b>'+esc(s.md||'')+'</button>'}).join('')+'</div><div class="box" id="ses"></div>':'<div class="box"><h2>Tu plan</h2><p class="empty-p">Estoy preparando tu plan a partir de tu entrevista. Te aviso por WhatsApp en cuanto esté aquí.</p></div>');
   $$('[data-s=entrenos] .days button').forEach(function(b){b.addEventListener('click',function(){showSes(+b.dataset.i);setHash('#panel-entrenos-'+b.dataset.i)})});
   // WELLNESS
   var wk=['L','M','X','J','V','S','D'];
   $('[data-s=wellness]').innerHTML=mh+'<div class="sh"><h1 class="d">Wellness</h1><p>Antes de cada sesión · un minuto</p></div><div class="grid2"><div class="stack">'+
-    '<div class="box"><h2>Esta semana</h2><div class="week7">'+wk.map(function(x,i){var c=i==P.hoy?'hoy':(P.wellness[i]=='ok'?'ok':'');return '<div class="'+c+'">'+x+'<small>'+(i==P.hoy?'hoy':(P.wellness[i]=='ok'?'hecho':'·'))+'</small></div>'}).join('')+'</div></div>'+
-    '<div class="box"><h2>Rellena el de hoy</h2><p style="margin-bottom:16px">Con tus respuestas decido si mantenemos la sesión o bajamos la carga.</p><a class="btn" href="'+esc(AJUSTES.wellnessForm)+'" target="_blank" rel="noopener">Abrir el wellness <span class="arr" aria-hidden="true">→</span></a></div>'+
+    '<div class="box"><h2>Esta semana</h2><div class="week7">'+wk.map(function(x,i){var c=i==hoy?'hoy':(P.wellness[i]=='ok'?'ok':'');return '<div class="'+c+'">'+x+'<small>'+(i==hoy?'hoy':(P.wellness[i]=='ok'?'hecho':'·'))+'</small></div>'}).join('')+'</div></div>'+
+    '<div class="box"><h2>'+(P.wellnessCuando?'Cuándo rellenarlo':'Rellena el de hoy')+'</h2>'+(P.wellnessCuando?'<p class="wl-when"><b>'+esc(P.wellnessCuando)+'</b></p>':'')+'<p style="margin-bottom:16px">Con tus respuestas decido si mantenemos la sesión o bajamos la carga.</p><a class="btn" href="'+esc(AJUSTES.wellnessForm)+'" target="_blank" rel="noopener">Abrir el wellness <span class="arr" aria-hidden="true">→</span></a></div>'+
     '</div><div class="box"><h2>Qué te pregunto</h2><ul class="wl-q"><li>Calidad del sueño<span>1 a 5</span></li><li>Fatiga general<span>1 a 5</span></li><li>Dolor muscular<span>1 a 5</span></li><li>Estado de ánimo<span>1 a 5</span></li><li>Estrés<span>1 a 5</span></li><li>Al terminar: esfuerzo de la sesión<span>RPE 1 a 10</span></li></ul></div></div>';
   // TEST
   $('[data-s=test]').innerHTML=mh+'<div class="sh"><h1 class="d">Test</h1><p>Tu progresión desde la primera medición</p></div><div class="grid2"><div class="box"><h2>Evolución</h2><div class="sel" role="group" aria-label="Elige test">'+
-    P.test.map(function(t,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==0)+'">'+esc(t.n)+'</button>'}).join('')+'</div><div class="chart" id="pchart"></div><div data-ui style="padding:16px 0 0;background:none"><div class="kp" id="pkp"></div></div></div>'+
-    '<div class="box"><h2>Calendario de test</h2><ul class="cal">'+P.proximos.map(function(x){return '<li><p class="dt">'+x.d+'<small>'+x.m+'</small></p><p><b>'+esc(x.test)+'</b><br><span>'+esc(x.nota)+'</span></p><span class="tag'+(x.tipo=='bi'?' g':'')+'">'+(x.tipo=='bi'?'Bimensual':'Mensual')+'</span></li>'}).join('')+'</ul></div></div>';
+    (P.test.length?P.test.map(function(t,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i==0)+'">'+esc(t.n)+'</button>'}).join('')+'</div><div class="chart" id="pchart"></div><div data-ui style="padding:16px 0 0;background:none"><div class="kp" id="pkp"></div></div></div>':'</div><p class="empty-p">Todavía no hay mediciones. '+(p0&&p0.d?'Tu primer test es el '+p0.d+' de '+MESES[p0.m]+': a partir de ahí verás aquí tu progreso en una gráfica.':'La fecha de tu primer test está por definir: te la digo por WhatsApp.')+'</p></div>')+
+    '<div class="box"><h2>Calendario de test</h2><ul class="cal">'+P.proximos.map(function(x){return '<li><p class="dt">'+(x.d||'—')+'<small>'+(x.d?x.m:'por definir')+'</small></p><p><b>'+esc(x.test)+'</b><br><span>'+esc(x.nota)+'</span></p><span class="tag'+(x.tipo=='bi'?' g':'')+'">'+(x.tipo=='bi'?'Bimensual':x.tipo=='ini'?'Inicial':'Mensual')+'</span></li>'}).join('')+'</ul></div></div>';
   function showT(i){var t=P.test[i];$('#pchart').innerHTML=chart(t,{w:520,h:240});$('#pkp').innerHTML='<div><small>Inicial</small><b>'+fm(t.p[0][1],t.dec)+'</b> '+t.u+'</div><div><small>Último</small><b>'+fm(t.p[t.p.length-1][1],t.dec)+'</b> '+t.u+'</div><div><small>Mejora</small><b class="up">'+gain(t)+'</b></div>';
     $$('[data-s=test] .sel button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false')})}
-  $$('[data-s=test] .sel button').forEach(function(b){b.addEventListener('click',function(){showT(+b.dataset.i)})});showT(0);
+  $$('[data-s=test] .sel button').forEach(function(b){b.addEventListener('click',function(){showT(+b.dataset.i)})});if(P.test.length)showT(0);
   // MES
   var m=P.mes;
+  if(m.tema){$('[data-s=mes]').innerHTML=mh+'<div class="sh"><h1 class="d">'+esc(m.nombre)+'</h1><p>Contenido extra de rendimiento · '+esc(m.tema)+'</p></div><p style="max-width:60ch;margin-bottom:18px;font-size:17px">'+esc(m.intro)+'</p><div class="month">'+
+    '<div class="mcard a"><h2>El dato</h2><p class="bignum">'+esc(m.dato.num)+'<small>'+esc(m.dato.suf)+'</small></p><p style="font-weight:500">'+esc(m.dato.txt)+'</p><ul>'+m.dato.puntos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+    '<div class="mcard b"><h2>'+esc(m.plato.titulo)+'</h2><p class="bignum">'+esc(m.plato.num)+'<small>'+esc(m.plato.suf)+'</small></p><p style="font-weight:500">'+esc(m.plato.txt)+'</p><div class="plate" aria-hidden="true"><i style="flex:2;background:#FF6B1A"></i><i style="flex:1;background:#9B30D9"></i><i style="flex:1;background:#F3EFE8"></i></div><p class="plate-l"><span style="--k:#FF6B1A">Hidratos, la mayor parte</span><span style="--k:#9B30D9">Proteína</span><span style="--k:#F3EFE8">Verdura y fruta</span></p><ul>'+m.plato.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+    '</div><div class="box" style="margin-top:16px"><h2>Día de partido</h2><ul class="tl">'+m.partido.map(function(x){return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>'}).join('')+'</ul></div><p class="mfuentes">Fuentes: '+esc(m.fuentes)+'</p>';
+  }else
   $('[data-s=mes]').innerHTML=mh+'<div class="sh"><h1 class="d">'+esc(m.nombre)+'</h1><p>Contenido extra de rendimiento</p></div><p style="max-width:60ch;margin-bottom:18px;font-size:17px">'+esc(m.intro)+'</p><div class="month">'+
     '<div class="mcard a"><h2>Descanso</h2><p class="bignum">8–10<small> h</small></p><p style="font-weight:500">de sueño cada noche a tu edad</p><ul>'+m.sueno.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
     '<div class="mcard b"><h2>Comida</h2><p style="font-weight:500">Antes de entrenar o jugar, tu plato:</p><div class="plate" aria-hidden="true"><i style="flex:2;background:#FF6B1A"></i><i style="flex:1;background:#9B30D9"></i><i style="flex:1;background:#F3EFE8"></i></div><p class="plate-l"><span style="--k:#FF6B1A">Hidratos, la mayor parte</span><span style="--k:#9B30D9">Proteína</span><span style="--k:#F3EFE8">Verdura y fruta</span></p><ul>'+m.comida.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
@@ -895,7 +979,7 @@ function video(e){if(e[3]===null)return null;return VIDEOS[norm(e[3])]||VIDEOS[n
 function showSes(i){var s=P.sesiones[i];if(!s)return;var done=store.get(doneKey())||{};
   $$('[data-s=entrenos] .days button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false')});
   var n=s.ej.length,c=s.ej.filter(function(e,j){return done[i+'-'+j]}).length;
-  $('#ses').innerHTML='<div class="ses-head"><p class="d">'+s.dia+' <span>'+s.md+'</span></p><p>'+s.dur+'</p></div><p class="ses-obj">'+esc(s.objetivo)+'</p><div class="prog"><i style="width:'+(c/n*100)+'%"></i></div><p class="prog-l" id="pl">'+c+' de '+n+' ejercicios hechos</p>'+
+  $('#ses').innerHTML='<div class="ses-head"><p class="d">'+esc(sesLabel(s))+' <span>'+esc(s.md||'')+'</span></p><p>'+s.dur+'</p></div><p class="ses-obj">'+esc(s.objetivo)+'</p><div class="prog"><i style="width:'+(c/n*100)+'%"></i></div><p class="prog-l" id="pl">'+c+' de '+n+' ejercicios hechos</p>'+
    '<table class="ex"><thead><tr><th scope="col"><span class="vh">Hecho</span></th><th scope="col">Ejercicio</th><th scope="col">Series × reps</th><th scope="col">Intensidad</th><th scope="col"><span class="vh">Vídeo</span></th></tr></thead><tbody>'+
    s.ej.map(function(e,j){var k=i+'-'+j,on=!!done[k],v=video(e);return '<tr class="'+(on?'done':'')+'"><td><input class="chk" type="checkbox" data-k="'+k+'" '+(on?'checked':'')+' aria-label="Hecho: '+esc(e[0])+'"></td><td class="exn">'+esc(e[0])+'<span class="exm">'+esc(e[1])+' · '+esc(e[2])+'</span></td><td class="n">'+esc(e[1])+'</td><td>'+esc(e[2])+'</td><td>'+(v?'<a class="vid" target="_blank" rel="noopener" href="'+esc(v.u)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Vídeo<span class="vh"> de '+esc(e[0])+'</span></a>'+(v.m?'<small class="vmin">'+esc(v.m)+'</small>':''):'<span class="vmin">Sin vídeo</span>')+'</td></tr>'}).join('')+'</tbody></table>';
   $$('#ses .chk').forEach(function(x){x.addEventListener('change',function(){var d=store.get(doneKey())||{};d[x.dataset.k]=x.checked;store.set(doneKey(),d);x.closest('tr').classList.toggle('done',x.checked);
@@ -919,7 +1003,7 @@ function route(hh){
     show('app');document.title=P.nombre+' · Panel · MR Soccer Strength';
     $$('.screen').forEach(function(x){x.hidden=x.dataset.s!==s});
     $$('.rail nav a, .tab-bar a').forEach(function(a){if(a.getAttribute('href')==='#panel-'+s)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    if(s==='entrenos'){var di=parts[2]!=null?+parts[2]:(function(){var days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];for(var k=0;k<P.sesiones.length;k++)if(days.indexOf(P.sesiones[k].dia)>=P.hoy)return k;return 0})();showSes(di)}
+    if(s==='entrenos'){var di=parts[2]!=null?+parts[2]:Math.max(0,nextIdx());if(P.sesiones.length)showSes(di)}
     window.scrollTo(0,0);return}
   show('public');document.title='MR Soccer Strength · Preparación física online para futbolistas';
   if(PUBIDS.indexOf(h)>-1){var el=document.getElementById(h);if(el)requestAnimationFrame(function(){el.scrollIntoView()})}
